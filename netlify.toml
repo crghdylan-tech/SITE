@@ -1,0 +1,13 @@
+# Netlify deploy config for a static site
+[build]
+  # We deploy the directory itself as the site; no build command needed
+  publish = "."
+
+# Optional: basic security headers (can be extended later)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-XSS-Protection = "1; mode=block"
